@@ -35,8 +35,8 @@ console.log("result:", JSON.stringify(data.result, null, 2));
 
 // 2) verify the receipt locally.
 // output_sha256 covers the FULL tool output — i.e. the response minus the
-// verification_receipt and usage_feedback envelopes.
-const { verification_receipt: receipt, usage_feedback: _feedback, ...toolOutput } = data;
+// verification_receipt, usage_feedback and cite_as fields.
+const { verification_receipt: receipt, usage_feedback: _feedback, cite_as: _citeAs, ...toolOutput } = data;
 const inputOk = sha256Hex(canonicalJson(input)) === receipt.hashes.input_sha256;
 const outputOk = sha256Hex(canonicalJson(toolOutput)) === receipt.hashes.output_sha256;
 console.log("\nreceipt:", receipt.receipt_id);
